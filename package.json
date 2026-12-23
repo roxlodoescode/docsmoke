@@ -1,0 +1,40 @@
+{
+  "name": "docsmoke",
+  "version": "0.1.0",
+  "description": "Smoke-test the code examples in your Markdown docs.",
+  "type": "module",
+  "bin": {
+    "docsmoke": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "node src/cli.ts",
+    "pretest": "npm run build",
+    "test": "node --test",
+    "check:docs": "node dist/cli.js README.md examples/quickstart.md",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "docs",
+    "documentation",
+    "markdown",
+    "readme",
+    "testing",
+    "ci",
+    "github-action"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

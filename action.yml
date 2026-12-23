@@ -1,0 +1,28 @@
+name: docsmoke
+description: Smoke-test the code examples in your Markdown docs.
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  files:
+    description: Markdown files, folders, or globs to check.
+    required: false
+    default: README.md
+  version:
+    description: docsmoke version to run from npm.
+    required: false
+    default: latest
+  timeout:
+    description: Time limit for each block, in milliseconds.
+    required: false
+    default: "30000"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - shell: bash
+      run: npx --yes docsmoke@${{ inputs.version }} --timeout ${{ inputs.timeout }} ${{ inputs.files }}
